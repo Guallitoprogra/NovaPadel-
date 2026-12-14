@@ -9,7 +9,8 @@ disponible y los formularios de acceso permanecen deshabilitados. Las rutas
 
 1. Crear un proyecto Supabase de Nova y aplicar, en este orden,
    `migrations/202612140001_profiles_and_roles.sql` y
-   `migrations/202612140002_courts_and_reservations.sql` mediante el flujo de
+   `migrations/202612140002_courts_and_reservations.sql`, seguidas de
+   `migrations/202612140003_client_test_bookings.sql` mediante el flujo de
    migraciones de Supabase. La migración no se ejecuta automáticamente al iniciar
    Next.js.
 2. Configurar `NEXT_PUBLIC_SUPABASE_URL`,
@@ -92,7 +93,33 @@ El panel `/admin` vuelve a verificar el rol contra la base de datos.
 Las pruebas locales sin credenciales verifican redirecciones y compilación;
 no acreditan por sí solas el funcionamiento del proveedor ni las políticas en
 una base desplegada. La agenda manual requiere la segunda migración. Las reservas
-de prueba de clientes y los cobros se conectarán por separado.
+persistentes de clientes y sus cupos requieren también la tercera migración.
+
+## Agenda compartida de pruebas
+
+Las cinco RPC de clientes requieren una cuenta con correo confirmado. Las
+lecturas entregan solo disponibilidad, datos mínimos del partido abierto y las
+reservas propias. Los bloques privados ajenos no exponen nombres, contactos ni
+identificadores. Las tablas de cupos y solicitudes no admiten acceso directo.
+
+`create_client_test_reservation` y `join_open_test_match` derivan la identidad de
+`auth.uid()`. Un UUID de solicitud por usuario hace idempotentes los reintentos;
+reutilizarlo con otros datos se rechaza. Las reservas usan la misma exclusión de
+horarios que administración. Un bloqueo de fila y asientos únicos limitan el
+partido a cuatro jugadores. Los importes se calculan en la base y quedan marcados
+como simulados; no se reciben datos de tarjeta.
+
+Probar con dos cuentas verificadas: crear una reserva privada, intentar ocupar
+el mismo bloque desde otra cuenta o desde administración y comprobar el rechazo.
+Crear un partido abierto, unirse con la segunda cuenta, comprobar la persistencia
+al recargar y cancelar desde administración. Verificar que desaparece de los
+partidos y que el horario se libera, conservando el historial de los participantes.
+Para comprobar capacidad, usar cinco cuentas de prueba y enviar incorporaciones
+simultáneas: solo cuatro deben terminar con cupo incluido el organizador.
+
+Las pruebas con PGlite ejecutan las migraciones y casos de permisos, idempotencia,
+cancelación y capacidad secuencial. La concurrencia y los flujos de correo del
+servicio Supabase se verifican después de conectarlo.
 
 Referencias oficiales:
 [SSR en Next.js](https://supabase.com/docs/guides/auth/server-side/nextjs),

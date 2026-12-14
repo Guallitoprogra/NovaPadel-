@@ -21,6 +21,7 @@ test("missing provider configuration cannot fabricate a viewer or bypass guards"
     }});
     const { getViewer, requireUser, requireAdmin } = await import("./src/lib/auth.ts");
     const { createAdminReservationAction, cancelAdminReservationAction } = await import("./src/app/admin/actions.ts");
+    const { createClientTestReservationAction, joinOpenTestMatchAction } = await import("./src/app/reservas/actions.ts");
     assert.equal(await getViewer(), null);
     await assert.rejects(requireUser("/reservas"), error =>
       error.digest === "NEXT_REDIRECT;replace;/iniciar-sesion?next=%2Freservas;307;"
@@ -34,6 +35,11 @@ test("missing provider configuration cannot fabricate a viewer or bypass guards"
     for (const action of [createAdminReservationAction, cancelAdminReservationAction]) {
       await assert.rejects(action({status:"idle",message:""},new FormData()), error =>
         error.digest === "NEXT_REDIRECT;replace;/iniciar-sesion?next=%2Fadmin;307;"
+      );
+    }
+    for (const [action, path] of [[createClientTestReservationAction, "%2Freservas"], [joinOpenTestMatchAction, "%2Fpartidos"]]) {
+      await assert.rejects(action({status:"idle",message:""},new FormData()), error =>
+        error.digest === "NEXT_REDIRECT;replace;/iniciar-sesion?next="+path+";307;"
       );
     }
   `;

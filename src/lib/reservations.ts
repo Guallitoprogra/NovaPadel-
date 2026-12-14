@@ -22,6 +22,9 @@ export interface CourtReservation {
   cancelled_by: string | null;
   cancelled_at: string | null;
   cancellation_reason: string | null;
+  booking_source?: "admin" | "client_test";
+  booking_mode?: "private" | "open";
+  payment_status?: "not_processed" | "simulated";
 }
 
 export interface ReservationActionState {

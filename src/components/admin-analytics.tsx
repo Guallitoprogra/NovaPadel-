@@ -43,6 +43,6 @@ export function AdminAnalytics({ courts, reservations, date }: Props) {
       {!hasReservations && <p className="admin-analytics-empty">No hay reservas guardadas para esta fecha. Los indicadores se actualizarán cuando se registre una reserva en la agenda.</p>}
       <p className="admin-analytics-scope">Capacidad de referencia: 10:00–23:00, 13 horas por cancha activa. Las cancelaciones no ocupan horario. Se usa el estado actual de las canchas; una cancha fuera de servicio no tiene porcentaje de ocupación.</p>
     </figure>
-    <p className="admin-analytics-source">Se calcula con las reservas guardadas en la agenda administrativa. Las horas corresponden a reservas confirmadas.</p>
+    <p className="admin-analytics-source">Se calcula con las reservas guardadas por clientes y administración en la agenda compartida. Las horas corresponden a reservas confirmadas.</p>
   </section>;
 }

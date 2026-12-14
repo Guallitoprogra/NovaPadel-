@@ -21,7 +21,7 @@ export default async function AdminPage({searchParams}:{searchParams:Promise<{fe
     try{
       const [catalog,agenda]=await Promise.all([
         supabase.from("courts").select("id,name,sport,court_number,is_active").order("sport").order("court_number"),
-        supabase.from("reservations").select("id,court_id,customer_id,guest_name,guest_contact,starts_at,ends_at,status,created_by,created_at,cancelled_by,cancelled_at,cancellation_reason").gte("starts_at",start).lt("starts_at",end).order("starts_at"),
+        supabase.from("reservations").select("id,court_id,customer_id,guest_name,guest_contact,starts_at,ends_at,status,created_by,created_at,cancelled_by,cancelled_at,cancellation_reason,booking_source,booking_mode,payment_status").gte("starts_at",start).lt("starts_at",end).order("starts_at"),
       ]);
       unavailable=!!catalog.error||!!agenda.error;
       if(!unavailable){courts=catalog.data as Court[];reservations=agenda.data as CourtReservation[];}
@@ -30,6 +30,6 @@ export default async function AdminPage({searchParams}:{searchParams:Promise<{fe
   return <main id="contenido" className="page-shell"><div className="container">
     <div className="section-heading"><div><p className="eyebrow">PANEL PRIVADO</p><h1>Control Nova.</h1></div><Link className="button button-secondary" href="/mi-cuenta">Mi cuenta</Link></div>
     {unavailable?<section className="empty-state" role="alert"><h2>La agenda no está disponible.</h2><p>No pudimos cargar las canchas y sus reservas. Intenta de nuevo cuando la agenda esté habilitada.</p></section>:<><AdminAnalytics courts={courts} reservations={reservations} date={date}/><AdminReservations courts={courts} reservations={reservations} date={date}/></>}
-    <p className="notice">La agenda guarda reservas manuales. Las reservas y los pagos de prueba del área de clientes son simulaciones separadas y no aparecen como reservas reales.</p>
+    <p className="notice">Esta agenda comparte los horarios de reservas manuales y reservas de prueba de clientes. Los pagos de clientes son simulados: no se realizan cobros ni reembolsos.</p>
   </div></main>;
 }
