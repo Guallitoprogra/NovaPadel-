@@ -22,7 +22,7 @@ export function isSupabaseConfigured() {
 /** Never derive email redirect destinations from an untrusted Host header. */
 export function getSiteUrl() {
   const value = process.env.NEXT_PUBLIC_SITE_URL;
-  if (!value) return process.env.NODE_ENV === "production" ? null : "http://localhost:3000";
+  if (!value) return process.env.NODE_ENV === "production" ? null : "http://127.0.0.1:3000";
 
   try {
     const parsed = new URL(value);

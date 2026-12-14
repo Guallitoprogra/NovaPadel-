@@ -24,7 +24,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Abrir `http://localhost:3000`. Para comprobar la base:
+Abrir `http://127.0.0.1:3000`. Para comprobar la base:
 
 ```sh
 pnpm typecheck
@@ -88,6 +88,12 @@ contacto también están centralizados en `src/lib/site.ts`.
 `/admin` muestra una agenda por fecha de Pádel 1, Pádel 2, Pickleball 1 y
 Pickleball 2. El administrador puede crear reservas manuales y cancelar con un
 motivo. Cancelar libera el horario sin borrar el historial ni procesar cobros.
+
+El resumen diario muestra reservas confirmadas y canceladas, horas reservadas
+y una gráfica de ocupación por cancha. Usa exclusivamente la agenda guardada;
+si la consulta falla no presenta ceros como si fueran datos válidos. Las horas
+se calculan dentro del horario de referencia, sin sumar cancelaciones ni solapes.
+No se muestran ingresos porque todavía no existen cobros conectados.
 
 La migración `202612140002_courts_and_reservations.sql` añade tablas y operaciones
 protegidas. El servidor y PostgreSQL comprueban el rol en cada cambio. La exclusión

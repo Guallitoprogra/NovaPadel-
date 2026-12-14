@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { getReservationDayBounds, safeReservationDate, type Court, type CourtReservation } from "@/lib/reservations";
 import { AdminReservations } from "@/components/admin-reservations";
+import { AdminAnalytics } from "@/components/admin-analytics";
 
 export const metadata = { title: "Administración", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -28,7 +29,7 @@ export default async function AdminPage({searchParams}:{searchParams:Promise<{fe
   }
   return <main id="contenido" className="page-shell"><div className="container">
     <div className="section-heading"><div><p className="eyebrow">PANEL PRIVADO</p><h1>Control Nova.</h1></div><Link className="button button-secondary" href="/mi-cuenta">Mi cuenta</Link></div>
-    {unavailable?<section className="empty-state" role="alert"><h2>La agenda no está disponible.</h2><p>No pudimos cargar las canchas y sus reservas. Intenta de nuevo cuando la agenda esté habilitada.</p></section>:<AdminReservations courts={courts} reservations={reservations} date={date}/>}
+    {unavailable?<section className="empty-state" role="alert"><h2>La agenda no está disponible.</h2><p>No pudimos cargar las canchas y sus reservas. Intenta de nuevo cuando la agenda esté habilitada.</p></section>:<><AdminAnalytics courts={courts} reservations={reservations} date={date}/><AdminReservations courts={courts} reservations={reservations} date={date}/></>}
     <p className="notice">La agenda guarda reservas manuales. Las reservas y los pagos de prueba del área de clientes son simulaciones separadas y no aparecen como reservas reales.</p>
   </div></main>;
 }

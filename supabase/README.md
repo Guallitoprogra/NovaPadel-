@@ -15,7 +15,7 @@ disponible y los formularios de acceso permanecen deshabilitados. Las rutas
 2. Configurar `NEXT_PUBLIC_SUPABASE_URL`,
    `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y `NEXT_PUBLIC_SITE_URL` en `.env.local`
    y en el alojamiento. La URL del sitio debe ser el origen real de la web
-   (por ejemplo `http://localhost:3000` en desarrollo), sin una ruta adicional.
+   (por ejemplo `http://127.0.0.1:3000` en desarrollo), sin una ruta adicional.
    La clave publishable es pública por diseño; nunca colocar una clave
    `service_role` ni una clave secreta en una variable `NEXT_PUBLIC_*`.
 3. En Supabase Auth habilitar **Confirm email**. Configurar Site URL con el
@@ -24,6 +24,15 @@ disponible y los formularios de acceso permanecen deshabilitados. Las rutas
 4. Configurar correo SMTP de producción, límites de intentos y protección
    contra abuso antes de abrir registros reales. Usar proyectos separados para
    pruebas y producción.
+
+Para la primera prueba, el servicio de correo incluido en Supabase solo permite
+destinatarios del equipo del proyecto y tiene límites bajos. Si se usa ese
+servicio, registrar una cuenta con un correo que ya pertenezca al equipo. Para
+probar con otros destinatarios o recibir clientes, configurar un proveedor SMTP.
+Un dominio web y un buzón del negocio se pueden contratar por separado; ninguno
+es necesario para abrir la vista local. Mantener el mismo origen local
+`http://127.0.0.1:3000` en el navegador y en Auth para conservar las cookies del
+flujo de confirmación.
 
 ## Verificación y recuperación por correo
 
@@ -88,4 +97,5 @@ de prueba de clientes y los cobros se conectarán por separado.
 Referencias oficiales:
 [SSR en Next.js](https://supabase.com/docs/guides/auth/server-side/nextjs),
 [contraseñas y recuperación](https://supabase.com/docs/guides/auth/passwords),
+[envío de correos](https://supabase.com/docs/guides/auth/auth-smtp),
 [seguridad por fila](https://supabase.com/docs/guides/database/postgres/row-level-security).
