@@ -1,0 +1,5 @@
+.sport-selection-example { width: 100%; min-width: 0; }
+.sport-selection-example > .segmented { margin-bottom: 18px; }
+.sport-selection-example > p { margin-top: 17px; color: var(--muted); font-size: .75rem; line-height: 1.7; }
+.sport-selection-example .booking-map-heading h2 { font-size: clamp(1.4rem,2vw,1.9rem); }
+.sport-selection-example .booking-map-grid { gap: 10px; }

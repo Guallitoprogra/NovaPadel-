@@ -1,0 +1,20 @@
+.court-art.court-model {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 900 / 620;
+  overflow: visible;
+  transform: none;
+  background: transparent;
+  isolation: isolate;
+}
+.court-model > .court-model-svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 15px 12px #00182026); }
+.hero-visual .court-model { min-height: 340px; height: auto; }
+.facility-slide .court-art.court-model { height: auto; min-height: 0; }
+@media (max-width: 760px) {
+  .hero-visual .court-model { min-height: 0; }
+  .facility-slide .court-art.court-model { height: auto; }
+}
