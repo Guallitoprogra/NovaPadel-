@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
+import { CourtSelectionVisual } from "./court-selection-visual";
 import {
   addDemoDays,
   DEMO_HOURS,
@@ -126,6 +127,8 @@ export function BookingDemo({ initialMode = "private" }: BookingDemoProps) {
               ))}
             </div>
           </fieldset>
+
+          <CourtSelectionVisual sport={sport} court={court} />
 
           <fieldset className="field">
             <legend>Horarios disponibles</legend>

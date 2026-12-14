@@ -9,6 +9,12 @@ donaciones de Ingeniería de Software: tipografía Sora/Manrope, secciones ampli
 galería y pasos ilustrados. Conserva la identidad de Nova en negro, blanco y
 amarillo. Las fuentes se sirven desde la aplicación.
 
+La ilustración de pádel tiene superficie azul, cerramiento de cristal y malla,
+líneas de servicio y red central. Pickleball tiene su zona de no volea y pelota
+perforada. Al cambiar deporte o cancha se reproduce una transición breve, sin
+bucles y respetando movimiento reducido. El ejemplo público de «Cómo reservar»
+permite explorar esos dibujos, pero no consultar disponibilidad ni crear reservas.
+
 ## Desarrollo local
 
 Requisitos: Node.js 22.15 o superior (recomendado: Node.js 24) y pnpm 11.25.0.
@@ -77,12 +83,30 @@ La galería puede avanzar sola, tiene controles y pausa, se detiene al interactu
 y respeta la preferencia de movimiento reducido. La URL de Waze y los datos de
 contacto también están centralizados en `src/lib/site.ts`.
 
+## Agenda del administrador
+
+`/admin` muestra una agenda por fecha de Pádel 1, Pádel 2, Pickleball 1 y
+Pickleball 2. El administrador puede crear reservas manuales y cancelar con un
+motivo. Cancelar libera el horario sin borrar el historial ni procesar cobros.
+
+La migración `202612140002_courts_and_reservations.sql` añade tablas y operaciones
+protegidas. El servidor y PostgreSQL comprueban el rol en cada cambio. La exclusión
+por cancha y rango horario impide solapamientos; se registran la identidad del
+operador y los datos de cancelación. No se utilizan claves administrativas en el
+navegador.
+
+La agenda persistente contiene reservas manuales. Los ejemplos de clientes siguen
+en memoria y no aparecen como reservas reales. Para usar la agenda hay que
+configurar Supabase y aplicar ambas migraciones en orden. Las pruebas con PGlite
+ejecutan las migraciones en PostgreSQL local y comprueban permisos, auditoría y
+ocupación; la integración con Supabase desplegado sigue pendiente de configurar.
+
 ## Antes de reemplazar el sistema actual
 
 La nueva web sustituirá a `nova-sport.vercel.app`. Antes del cambio deben migrarse
 las reservas vigentes y utilizarse una única agenda para impedir ventas duplicadas.
-Todavía faltan la persistencia real de reservas, restricciones de solapamientos en
-PostgreSQL, comprobación atómica de cupos, notificaciones, conexión de pagos de
+Todavía faltan conectar las reservas de clientes a esa misma agenda,
+comprobación atómica de cupos, notificaciones, conexión de pagos de
 prueba y conciliación por eventos firmados. No publicar los componentes de
 simulación como un servicio de reservas real.
 

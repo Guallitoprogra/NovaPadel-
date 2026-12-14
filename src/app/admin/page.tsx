@@ -1,13 +1,34 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { getReservationDayBounds, safeReservationDate, type Court, type CourtReservation } from "@/lib/reservations";
+import { AdminReservations } from "@/components/admin-reservations";
 
 export const metadata = { title: "Administración", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
-export default async function AdminPage() {
+export default async function AdminPage({searchParams}:{searchParams:Promise<{fecha?:string}>}) {
   await requireAdmin();
+  const params=await searchParams;
+  const date=safeReservationDate(params.fecha);
+  const {start,end}=getReservationDayBounds(date);
+  const supabase=await createServerSupabaseClient();
+  let courts: Court[]=[];
+  let reservations: CourtReservation[]=[];
+  let unavailable=!supabase;
+  if(supabase){
+    try{
+      const [catalog,agenda]=await Promise.all([
+        supabase.from("courts").select("id,name,sport,court_number,is_active").order("sport").order("court_number"),
+        supabase.from("reservations").select("id,court_id,customer_id,guest_name,guest_contact,starts_at,ends_at,status,created_by,created_at,cancelled_by,cancelled_at,cancellation_reason").gte("starts_at",start).lt("starts_at",end).order("starts_at"),
+      ]);
+      unavailable=!!catalog.error||!!agenda.error;
+      if(!unavailable){courts=catalog.data as Court[];reservations=agenda.data as CourtReservation[];}
+    }catch{unavailable=true;}
+  }
   return <main id="contenido" className="page-shell"><div className="container">
     <div className="section-heading"><div><p className="eyebrow">PANEL PRIVADO</p><h1>Control Nova.</h1></div><Link className="button button-secondary" href="/mi-cuenta">Mi cuenta</Link></div>
-    <section className="empty-state"><h2>La base está lista.</h2><p>Este espacio está reservado para la gestión de canchas, disponibilidad, fotografías y clientes. Estas herramientas se incorporarán en las siguientes etapas.</p><p>Las reservas y los pagos todavía funcionan en modo de prueba.</p></section>
+    {unavailable?<section className="empty-state" role="alert"><h2>La agenda no está disponible.</h2><p>No pudimos cargar las canchas y sus reservas. Intenta de nuevo cuando la agenda esté habilitada.</p></section>:<AdminReservations courts={courts} reservations={reservations} date={date}/>}
+    <p className="notice">La agenda guarda reservas manuales. Las reservas y los pagos de prueba del área de clientes son simulaciones separadas y no aparecen como reservas reales.</p>
   </div></main>;
 }

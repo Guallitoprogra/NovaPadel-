@@ -7,8 +7,9 @@ disponible y los formularios de acceso permanecen deshabilitados. Las rutas
 
 ## Preparación
 
-1. Crear un proyecto Supabase de Nova y aplicar
-   `migrations/202612140001_profiles_and_roles.sql` mediante el flujo de
+1. Crear un proyecto Supabase de Nova y aplicar, en este orden,
+   `migrations/202612140001_profiles_and_roles.sql` y
+   `migrations/202612140002_courts_and_reservations.sql` mediante el flujo de
    migraciones de Supabase. La migración no se ejecuta automáticamente al iniciar
    Next.js.
 2. Configurar `NEXT_PUBLIC_SUPABASE_URL`,
@@ -81,7 +82,8 @@ El panel `/admin` vuelve a verificar el rol contra la base de datos.
 
 Las pruebas locales sin credenciales verifican redirecciones y compilación;
 no acreditan por sí solas el funcionamiento del proveedor ni las políticas en
-una base desplegada. La agenda real y los cobros se conectarán por separado.
+una base desplegada. La agenda manual requiere la segunda migración. Las reservas
+de prueba de clientes y los cobros se conectarán por separado.
 
 Referencias oficiales:
 [SSR en Next.js](https://supabase.com/docs/guides/auth/server-side/nextjs),

@@ -20,6 +20,7 @@ test("missing provider configuration cannot fabricate a viewer or bypass guards"
         : result;
     }});
     const { getViewer, requireUser, requireAdmin } = await import("./src/lib/auth.ts");
+    const { createAdminReservationAction, cancelAdminReservationAction } = await import("./src/app/admin/actions.ts");
     assert.equal(await getViewer(), null);
     await assert.rejects(requireUser("/reservas"), error =>
       error.digest === "NEXT_REDIRECT;replace;/iniciar-sesion?next=%2Freservas;307;"
@@ -30,6 +31,11 @@ test("missing provider configuration cannot fabricate a viewer or bypass guards"
     await assert.rejects(requireUser("//evil.example"), error =>
       error.digest === "NEXT_REDIRECT;replace;/iniciar-sesion?next=%2Freservas;307;"
     );
+    for (const action of [createAdminReservationAction, cancelAdminReservationAction]) {
+      await assert.rejects(action({status:"idle",message:""},new FormData()), error =>
+        error.digest === "NEXT_REDIRECT;replace;/iniciar-sesion?next=%2Fadmin;307;"
+      );
+    }
   `;
   const result = spawnSync(process.execPath, ["--import", "tsx", "--input-type=module", "-e", script], {
     cwd: process.cwd(), env, encoding: "utf8", timeout: 15_000,

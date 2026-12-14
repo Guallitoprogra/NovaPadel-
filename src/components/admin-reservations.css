@@ -1,0 +1,108 @@
+.admin-reservations { margin-top: 48px; }
+.admin-agenda-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; margin-bottom: 30px; }
+.admin-agenda-intro .eyebrow { margin-bottom: 12px; }
+.admin-agenda-intro h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.admin-agenda-intro .muted { max-width: 600px; margin-top: 15px; }
+.admin-day-summary { display: flex; align-items: baseline; gap: 22px; white-space: nowrap; font-size: 0.875rem; color: var(--muted); padding-bottom: 4px; }
+.admin-day-summary span { display: flex; align-items: baseline; gap: 7px; }
+.admin-day-summary strong { font-family: var(--font-display); color: var(--ink); font-size: 1.6rem; font-weight: 600; letter-spacing: -0.05em; }
+.admin-agenda-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 26px; padding: 24px 0; border-block: 1px solid var(--line); }
+.admin-date-filter { display: flex; align-items: flex-end; gap: 10px; }
+.admin-agenda-toolbar .field { margin: 0; min-width: 0; font-size: 0.875rem; }
+.admin-date-filter .field > span { display: flex; align-items: center; gap: 7px; }
+.admin-date-filter .input { min-width: 175px; }
+.admin-date-filter .button { min-height: 48px; }
+.admin-local-filters { display: flex; gap: 14px; }
+.admin-local-filters .input { min-width: 175px; }
+.admin-agenda-date { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-block: 28px 20px; }
+.admin-agenda-date h3 { font-size: 1.2rem; line-height: 1.5; letter-spacing: -0.035em; text-transform: capitalize; }
+.admin-agenda-date > span { color: var(--muted); font-size: 0.8125rem; }
+.admin-courts-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.admin-courts-grid[data-single="true"] { grid-template-columns: minmax(0, 1fr); max-width: 600px; }
+.admin-court-column { min-width: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--background); }
+.admin-court-heading { background: var(--dark); color: var(--on-dark); padding: 19px 17px; }
+.admin-sport-label { color: var(--yellow); font-size: 0.6875rem; font-weight: 750; letter-spacing: 0.14em; }
+.admin-court-heading h3 { margin-block: 9px 8px; font-size: 1.2rem; letter-spacing: -0.045em; }
+.admin-court-heading > span:last-child { font-size: 0.8125rem; color: var(--on-dark-muted); }
+.admin-court-bookings { padding: 12px; display: grid; gap: 12px; min-height: 175px; align-content: start; }
+.admin-no-reservations { padding: 16px 4px; color: var(--muted); font-size: 0.875rem; line-height: 1.8; }
+.admin-reservation { background: var(--surface); border-radius: 4px; padding: 15px 12px 12px; min-width: 0; }
+.admin-reservation[data-status="cancelled"] { background: #f7f5f1; }
+.admin-reservation-time { display: flex; align-items: center; gap: 6px; font-size: 0.875rem; line-height: 1.5; white-space: nowrap; }
+.admin-reservation-time svg { flex-shrink: 0; }
+.admin-reservation-status { display: inline-block; font-size: 0.6875rem; line-height: 1.5; padding: 3px 6px; margin-top: 9px; background: #e2ebdf; color: #284b2d; border-radius: 3px; }
+.admin-reservation[data-status="cancelled"] .admin-reservation-status { color: #704931; background: #ece4d9; }
+.admin-reservation h4 { margin-top: 14px; font-size: 0.9375rem; line-height: 1.5; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.admin-guest-contact { font-size: 0.8125rem; line-height: 1.7; color: var(--muted); margin-top: 6px; overflow-wrap: anywhere; }
+.admin-reservation-cancel { display: flex; justify-content: flex-start; align-items: center; text-align: left; gap: 5px; background: none; border: 0; color: var(--danger); padding: 13px 0 2px; margin-top: 10px; border-top: 1px solid var(--line); width: 100%; font-size: 0.8125rem; font-weight: 700; min-height: 44px; }
+.admin-cancellation-detail { padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--line); }
+.admin-cancellation-detail > span { font-size: 0.6875rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
+.admin-cancellation-detail p { margin-top: 4px; font-size: 0.8125rem; line-height: 1.7; overflow-wrap: anywhere; }
+.admin-cancellation-detail time { display: block; font-size: 0.75rem; margin-top: 9px; color: var(--muted); }
+.admin-add-to-court { width: 100%; display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 48px; padding: 12px 8px; background: none; border: 0; border-top: 1px solid var(--line); font-size: 0.8125rem; font-weight: 750; }
+.admin-add-to-court:hover { background: var(--surface); }
+.admin-action-message { margin-block: 18px; padding: 15px 18px; font-size: 0.9375rem; line-height: 1.7; border-left: 3px solid var(--success); background: #f0f5ec; color: #284b2d; overflow-wrap: anywhere; }
+.admin-action-message-error { background: #fff5f3; border-left-color: var(--danger); color: #85312a; }
+.admin-cancel-panel { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; border: 1px solid #d9c1b9; padding: 28px; margin-top: 24px; background: #fffcfa; scroll-margin-top: 115px; }
+.admin-cancel-panel .eyebrow { margin-bottom: 12px; color: var(--danger); }
+.admin-cancel-panel h3 { font-size: 1.35rem; line-height: 1.35; }
+.admin-cancel-panel p { font-size: 0.9375rem; margin-top: 12px; }
+.admin-cancel-form .field { margin: 0; }
+.admin-form-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+.admin-button-cancel { background: var(--danger); color: white; border-color: var(--danger); }
+.admin-create-section { display: grid; grid-template-columns: 1fr 1.15fr; gap: 65px; margin-top: 58px; padding-top: 48px; border-top: 1px solid var(--line); }
+.admin-create-intro h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); }
+.admin-create-intro .muted { margin-top: 18px; max-width: 430px; }
+.admin-manual-note { display: flex; gap: 14px; align-items: flex-start; padding: 21px 0; margin-top: 23px; border-top: 1px solid var(--line); max-width: 430px; }
+.admin-manual-note svg { margin-top: 4px; }
+.admin-manual-note p { font-size: 0.875rem; color: var(--muted); }
+.admin-create-form { min-width: 0; scroll-margin-top: 115px; }
+.admin-create-form fieldset { display: grid; gap: 20px; padding: 0; margin: 0; border: 0; min-width: 0; }
+.admin-create-form .field { margin: 0; }
+.admin-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-width: 0; }
+.admin-duration { display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 0 0 4px; }
+.admin-duration span { font-size: 0.875rem; color: var(--muted); }
+.admin-duration strong { font-size: 1rem; }
+.admin-optional { font-size: 0.8125rem; font-weight: 400; color: var(--muted); }
+.admin-create-form .input, .admin-cancel-form .input { width: 100%; min-width: 0; }
+.admin-create-form textarea, .admin-cancel-form textarea { resize: vertical; }
+.admin-create-form .button { justify-self: start; }
+
+@media (max-width: 1120px) {
+  .admin-agenda-intro { align-items: flex-start; }
+  .admin-day-summary { flex-direction: column; gap: 0; }
+  .admin-agenda-toolbar { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .admin-local-filters { width: 100%; }
+  .admin-local-filters .field { flex: 1; }
+  .admin-local-filters .input { width: 100%; min-width: 0; }
+  .admin-courts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-create-section { gap: 38px; }
+}
+@media (max-width: 760px) {
+  .admin-reservations { margin-top: 32px; }
+  .admin-agenda-intro { flex-direction: column; gap: 18px; }
+  .admin-day-summary { flex-direction: row; gap: 24px; }
+  .admin-agenda-date { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .admin-cancel-panel { grid-template-columns: 1fr; gap: 24px; padding: 23px; }
+  .admin-create-section { grid-template-columns: 1fr; gap: 30px; margin-top: 40px; padding-top: 35px; }
+  .admin-create-intro .muted, .admin-manual-note { max-width: none; }
+  .admin-create-intro .eyebrow { margin-bottom: 12px; }
+}
+@media (max-width: 540px) {
+  .admin-courts-grid { grid-template-columns: 1fr; }
+  .admin-court-bookings { min-height: 120px; }
+  .admin-date-filter { width: 100%; align-items: stretch; flex-direction: column; }
+  .admin-date-filter .input { width: 100%; min-width: 0; }
+  .admin-date-filter .button { align-self: flex-start; }
+  .admin-local-filters { flex-direction: column; }
+  .admin-form-row { grid-template-columns: 1fr; }
+  .admin-duration { padding: 0; }
+  .admin-form-actions { flex-direction: column; align-items: stretch; }
+  .admin-form-actions .button, .admin-create-form .button { width: 100%; }
+  .admin-create-form .button { justify-self: stretch; }
+  .admin-reservation-time { font-size: 1rem; }
+  .admin-reservation h4 { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-reservations *, .admin-reservations *::before, .admin-reservations *::after { scroll-behavior: auto !important; }
+}
